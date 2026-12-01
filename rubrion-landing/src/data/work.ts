@@ -39,8 +39,12 @@ export interface Work {
 	heroImage?: string;
 	/** A showcase of other entries (their slugs): its page links to them, and it stays out of the catalogue and counts. */
 	parts?: string[];
+	/** For a showcase: list it in the catalogue in place of its parts (a product family). */
+	family?: boolean;
 	/** A video for the case page, in place of the picture (public/video/<video>-<lang>.{mp4,webp}). */
 	video?: string;
+	/** Rubrion advised on it (consultancy) rather than built it: the case says so. */
+	consultancy?: boolean;
 }
 
 export const credits: Record<Credit, { name: string; url?: string; note: L }> = {
@@ -56,8 +60,8 @@ export const work: Work[] = [
 		type: 'saas',
 		kind: { en: 'Your own AI agent, on your infrastructure', pt: 'Seu próprio agente de IA, na sua infraestrutura' },
 		summary: {
-			en: 'An AI agent for your business, on your own infrastructure: we build it in your cloud or on-premise, on the model you choose, or you build it yourself from an open-source template on Cloudflare. rubry.ai is where you test it, next to our agents, and share it on the Agent Hub.',
-			pt: 'Um agente de IA para o seu negócio, na sua própria infraestrutura: construímos na sua nuvem ou on-premise, no modelo que você escolher, ou você mesmo cria a partir de um template de código aberto na Cloudflare. O rubry.ai é onde você testa, ao lado dos nossos agentes, e compartilha no Hub de agentes.',
+			en: 'An AI agent for your business, on your own infrastructure: we build it in your cloud or on-premise, on the model you choose, or you build it yourself from an open-source template. rubry.ai is where you test it, next to our agents, and share it on the Agent Hub.',
+			pt: 'Um agente de IA para o seu negócio, na sua própria infraestrutura: construímos na sua nuvem ou on-premise, no modelo que você escolher, ou você mesmo cria a partir de um template de código aberto. O rubry.ai é onde você testa, ao lado dos nossos agentes, e compartilha no Hub de agentes.',
 		},
 		problem: {
 			en: 'Businesses want agents that know their work, without handing their data to someone else’s platform or standing up servers, and want to try them in a real chat before committing to a build.',
@@ -298,6 +302,101 @@ export const work: Work[] = [
 		hero: 9,
 	},
 	{
+		slug: 'rubrion-plus',
+		name: { en: 'Rubrion Plus', pt: 'Rubrion Plus' },
+		credit: 'rubrion',
+		type: 'saas',
+		kind: { en: 'Booking for small businesses', pt: 'Agendamento para pequenos negócios' },
+		summary: {
+			en: 'Booking, a home page and a WhatsApp assistant for small businesses: one product for each kind of business, with no commission per appointment.',
+			pt: 'Agendamento, página própria e assistente no WhatsApp para pequenos negócios: um produto para cada tipo de negócio, sem comissão por atendimento.',
+		},
+		problem: {
+			en: 'Barbershops, studios and salons run on WhatsApp and paper, and booking apps take a cut of every appointment.',
+			pt: 'Barbearias, estúdios e salões funcionam no WhatsApp e no papel, e os apps de agendamento ficam com uma parte de cada atendimento.',
+		},
+		built: {
+			en: 'One engine and one database behind a family of products, each with its own domain, brand and words: clients book from the business’s link, the business runs everything from the phone. Bookings run inside a Durable Object per business, so two clients never take the same slot. The first two niches are barbershops and tattoo studios.',
+			pt: 'Um só motor e um só banco por trás de uma família de produtos, cada um com domínio, marca e vocabulário próprios: o cliente agenda pelo link do negócio, e o negócio faz tudo pelo celular. Os agendamentos rodam num Durable Object por negócio, então dois clientes nunca pegam o mesmo horário. Os dois primeiros nichos são barbearias e estúdios de tatuagem.',
+		},
+		stack: ['Astro', 'React', 'D1', 'Durable Objects', 'Drizzle', 'Asaas', 'Capacitor'],
+		services: ['products', 'platforms'],
+		url: 'https://plus.rubrion.ai',
+		image: 'rubrion-plus',
+		parts: ['barbearia-plus', 'tattoo-plus'],
+		family: true,
+	},
+	{
+		slug: 'barbearia-plus',
+		name: { en: 'Barbearia Plus', pt: 'Barbearia Plus' },
+		credit: 'rubrion',
+		type: 'saas',
+		kind: { en: 'Booking and finances for barbershops', pt: 'Agenda e finanças para barbearias' },
+		summary: {
+			en: 'Online booking, a home page and a WhatsApp assistant for barbershops, with no commission per cut. Part of Rubrion Plus.',
+			pt: 'Agenda online, página própria e assistente no WhatsApp para barbearias, sem comissão por corte. Parte do Rubrion Plus.',
+		},
+		problem: {
+			en: 'Barbershops juggle bookings over WhatsApp and paper, and booking apps take a cut of every haircut.',
+			pt: 'Barbearias equilibram agendamentos entre WhatsApp e papel, e os apps de agendamento ficam com uma parte de cada corte.',
+		},
+		built: {
+			en: 'One Worker serves every niche of the Rubrion Plus family: each business gets a booking page at its own link, a WhatsApp attendant that books times, Google Calendar sync, a walk-in queue checked by location, and finances per professional (receipts, tips, commission or chair rent, card fees, reports and CSV). Bookings run inside a Durable Object per business, so two clients never take the same slot. Free to start; Pro through Asaas.',
+			pt: 'Um só Worker atende todos os nichos da família Rubrion Plus: cada negócio ganha uma página de agendamento no próprio link, um atendente no WhatsApp que marca horários, sincronia com o Google Agenda, fila por ordem de chegada conferida pela localização e finanças por profissional (recebimentos, gorjetas, comissão ou aluguel de cadeira, taxas de cartão, relatórios e CSV). Os agendamentos rodam num Durable Object por negócio, então dois clientes nunca pegam o mesmo horário. Grátis para começar; Pro pelo Asaas.',
+		},
+		stack: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects', 'Asaas'],
+		services: ['products', 'platforms'],
+		url: 'https://barbearia.plus',
+		image: 'barbearia-plus',
+	},
+	{
+		slug: 'tattoo-plus',
+		name: { en: 'Tattoo Plus', pt: 'Tattoo Plus' },
+		credit: 'rubrion',
+		type: 'saas',
+		kind: { en: 'Booking and deposits for tattoo studios', pt: 'Agenda e sinal para estúdios de tatuagem' },
+		summary: {
+			en: 'Session and consultation booking, a portfolio page and a WhatsApp assistant for tattoo studios, with Pix deposits that hold each session. Part of Rubrion Plus.',
+			pt: 'Agenda de sessões e consultas, página de portfólio e assistente no WhatsApp para estúdios de tatuagem, com sinal via Pix que reserva cada sessão. Parte do Rubrion Plus.',
+		},
+		problem: {
+			en: 'Long sessions booked without a deposit turn into no-shows, and collecting deposits by hand eats the artist’s time.',
+			pt: 'Sessões longas marcadas sem sinal viram faltas, e cobrar sinal à mão consome o tempo do tatuador.',
+		},
+		built: {
+			en: 'Same engine as Barbearia Plus, with a tattoo pack: sessions instead of cuts, and Pix deposits (BR Code with the exact amount, no payment provider or fee). Unpaid holds expire and free the time; the studio confirms the deposit on the agenda and it counts as a receipt.',
+			pt: 'O mesmo motor do Barbearia Plus, com o pacote de tatuagem: sessões em vez de cortes e sinal via Pix (BR Code com o valor exato, sem intermediário nem taxa). Reservas não pagas expiram e liberam o horário; o estúdio confirma o sinal na agenda e ele conta como recebimento.',
+		},
+		stack: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects', 'Asaas'],
+		services: ['products', 'platforms'],
+		url: 'https://tattoo.plus',
+		image: 'tattoo-plus',
+	},
+	{
+		slug: 'geo-brand-monitor',
+		name: { en: 'GEO Brand Monitor', pt: 'GEO Brand Monitor' },
+		credit: 'rubrion',
+		consultancy: true,
+		type: 'saas',
+		kind: { en: 'Brand visibility in AI search, consultancy', pt: 'Visibilidade de marca em buscas com IA, consultoria' },
+		summary: {
+			en: 'A SaaS that tracks how brands appear in AI search and chat answers, with scheduled reports. Rubrion consulted on its engineering and on its AI search strategy.',
+			pt: 'Um SaaS que monitora como as marcas aparecem nas respostas de buscas e chats com IA, com relatórios agendados. A Rubrion prestou consultoria na engenharia e na estratégia de busca com IA.',
+		},
+		problem: {
+			en: 'More and more buyers ask an AI assistant instead of clicking search results, and brands have no view of whether, or how, those answers mention them.',
+			pt: 'Cada vez mais compradores perguntam a um assistente de IA em vez de clicar nos resultados de busca, e as marcas não sabem se, nem como, essas respostas falam delas.',
+		},
+		built: {
+			en: 'Consultancy on engineering and delivery, working inside the product team, and on the AI search (GEO) strategy: how brands surface in AI answers and how the product measures it.',
+			pt: 'Consultoria em engenharia e entrega, trabalhando dentro do time do produto, e na estratégia de busca com IA (GEO): como as marcas aparecem nas respostas de IA e como o produto mede isso.',
+		},
+		stack: ['FastAPI', 'PostgreSQL', 'pgvector', 'Next.js', 'Google Cloud Run', 'Pub/Sub'],
+		services: ['agents', 'data'],
+		url: 'https://geobrandmonitor.com',
+		image: 'geo-brand-monitor',
+	},
+	{
 		slug: 'equanime',
 		name: { en: 'Equânime', pt: 'Equânime' },
 		credit: 'rubrion',
@@ -526,11 +625,14 @@ export const serviceCases: Record<Service, string[]> = {
 	agents: ['rubry', 'brad', 'beholder'],
 	data: ['equanime', 'gestus'],
 	sites: ['advogue', 'vet-clinic-template', 'mondesa'],
-	products: ['edgeletter', 'rubrion-store'],
+	products: ['edgeletter', 'barbearia-plus', 'rubrion-store'],
 };
 
 /** The catalogue and the counts: everything but showcases of other entries. */
-export const catalogWork = work.filter((w) => !w.parts);
+// A family (Rubrion Plus) is listed as one entry; a plain showcase (the agent
+// libraries) is listed through its parts.
+const inFamily = new Set(work.filter((w) => w.family).flatMap((w) => w.parts ?? []));
+export const catalogWork = work.filter((w) => (w.family || !w.parts) && !inFamily.has(w.slug));
 /** The home page shows only Rubrion's own work: consulting builds stay in /work. */
 export const ownWork = work.filter((w) => w.credit === 'rubrion');
 /** The home hero and grid: Rubrion's featured work, in hero order. */

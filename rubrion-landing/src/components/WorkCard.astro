@@ -30,7 +30,7 @@ const { work: w, index = 0, large = false } = Astro.props;
 			<Mockup kind={w.mock ?? 'site'} seed={index + 1} />
 		)}
 	</div>
-	<p class="meta mt-5">{l(kinds[w.type])} · {credits[w.credit].name}</p>
+	<p class="meta mt-5">{l(kinds[w.type])} · {w.consultancy ? c.work.consulted : credits[w.credit].name}</p>
 	<h3 class:list={['display mt-2 flex items-baseline justify-between gap-4', large ? 'text-[1.75rem]' : 'text-[1.4rem]']}>
 		<span>{l(w.name)}</span>
 		<span class="text-base text-ink-faint transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-500" aria-hidden="true">↗</span>

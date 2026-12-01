@@ -23,7 +23,7 @@ const ld = {
 	'@type': 'CreativeWork',
 	name: l(w.name),
 	description: l(w.summary),
-	creator: { '@type': 'Organization', name: credit.name, url: credit.url ?? 'https://rubrion.ai' },
+	[w.consultancy ? 'contributor' : 'creator']: { '@type': 'Organization', name: credit.name, url: credit.url ?? 'https://rubrion.ai' },
 	...(w.url ? { url: w.url } : {}),
 	...(w.image ? { image: `/work/${w.image}-1600.webp` } : {}),
 	keywords: w.stack.join(', '),
@@ -36,7 +36,7 @@ const ld = {
 			{w.url && <a href={w.url} target="_blank" rel="noopener" class="btn btn--ink btn--out">{w.url.includes('npmjs.com') ? c.work.npm : c.work.visit}</a>}
 			{w.demo && <a href={w.demo} target="_blank" rel="noopener" class="btn btn--line btn--out">{w.type === 'library' ? c.work.tryDemo : c.work.demo}</a>}
 			{w.repo && <a href={w.repo} target="_blank" rel="noopener" class="btn btn--line btn--out">{c.work.source}</a>}
-			<span class="text-[0.82rem] text-ink-faint">{l(credit.note)}</span>
+			<span class="text-[0.82rem] text-ink-faint">{w.consultancy ? c.work.consulted : l(credit.note)}</span>
 		</div>
 	</PageHero>
 
@@ -60,7 +60,7 @@ const ld = {
 						<p class="mt-5">{l(w.problem)}</p>
 					</div>
 					<div data-reveal>
-						<h2 class="eyebrow">{c.work.built}</h2>
+						<h2 class="eyebrow">{w.consultancy ? c.work.did : c.work.built}</h2>
 						<p class="mt-5">{l(w.built)}</p>
 					</div>
 				</div>
@@ -81,7 +81,7 @@ const ld = {
 			</div>
 			{w.parts && (
 				<div class="mt-20" data-reveal>
-					<h2 class="eyebrow">{c.work.parts}</h2>
+					<h2 class="eyebrow">{w.family ? c.work.family : c.work.parts}</h2>
 					<ul class="mt-8 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
 						{w.parts.map((slug) => work.find((x) => x.slug === slug)!).map((p) => <li><WorkCard work={p} index={work.indexOf(p)} large /></li>)}
 					</ul>

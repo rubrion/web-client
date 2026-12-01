@@ -38,7 +38,7 @@ const en = {
 		kicker: 'Services',
 		examples: 'Built so far',
 		title: 'Five things, <em>done properly</em>',
-		lead: 'Everything we ship falls into one of these. Each runs on lean edge infrastructure, so it’s fast for your customers and costs little to keep running.',
+		lead: 'Everything we ship falls into one of these. Each runs on infrastructure sized to it, so it’s fast for your customers and costs little to keep running.',
 		items: {
 			platforms: ['Web platforms & portals', 'The system your team or your customers log into every day: CRMs, dashboards, client portals and mobile apps, shaped to how you actually work.'],
 			agents: ['AI agents', 'Agents that do one job well, on WhatsApp or the web: write the brief, score the CV, answer the farm manager. A person steps in when it matters.'],
@@ -55,6 +55,8 @@ const en = {
 		allWork: 'All work',
 		problem: 'The problem',
 		built: 'What we built',
+		did: 'What we did',
+		consulted: 'Consultancy by Rubrion',
 		stack: 'Stack',
 		services: 'Services',
 		visit: 'Visit site',
@@ -69,6 +71,7 @@ const en = {
 		tryDemo: 'Try the demo',
 		npm: 'View on npm',
 		parts: 'The libraries',
+		family: 'The products',
 	},
 	build: {
 		kicker: 'How we build',
@@ -188,7 +191,7 @@ const en = {
 		lead: 'Common questions, answered.',
 		items: [
 			['How fast can you ship?', 'Standard projects go live in six to ten weeks, from first call to production.'],
-			['How does pricing work?', 'Fixed-fee work, plus your own infrastructure cost, which we keep small by running on the edge. No per-seat fees, no lock-in and no offboarding penalty.'],
+			['How does pricing work?', 'Fixed-fee work, plus your own infrastructure cost, which we keep small by sizing it to what the product needs. No per-seat fees, no lock-in and no offboarding penalty.'],
 			['Do we own what you build?', 'Yes. We deliver the source. Fork it, self-host it, or take it in-house anytime.'],
 			['Where do you host?', 'We run managed hosting in Brazil, Europe-West and US-East. Pick the region for your latency and data residency, or let us host across all three. We also cover network and infrastructure support and security across your systems.'],
 			['What do you build?', 'Web platforms and portals, AI agents, data and optimisation, websites, and our own white-label products. Fullstack web and mobile, on a fixed fee and a fixed timeline.'],
@@ -288,7 +291,7 @@ const pt: typeof en = {
 		kicker: 'Serviços',
 		examples: 'Já entregues',
 		title: 'Cinco coisas, <em>bem feitas</em>',
-		lead: 'Tudo o que entregamos cabe em uma destas. Cada uma roda em infraestrutura enxuta na borda, então é rápida para seus clientes e custa pouco para manter.',
+		lead: 'Tudo o que entregamos cabe em uma destas. Cada uma roda em infraestrutura dimensionada para ela, então é rápida para seus clientes e custa pouco para manter.',
 		items: {
 			platforms: ['Plataformas e portais', 'O sistema que sua equipe ou seus clientes acessam todo dia: CRMs, painéis, portais do cliente e apps mobile, do jeito que vocês realmente trabalham.'],
 			agents: ['Agentes de IA', 'Agentes que fazem uma tarefa bem, no WhatsApp ou na web: escrevem o briefing, avaliam o currículo, respondem ao gestor da fazenda. Uma pessoa entra quando importa.'],
@@ -305,6 +308,8 @@ const pt: typeof en = {
 		allWork: 'Todos os trabalhos',
 		problem: 'O problema',
 		built: 'O que construímos',
+		did: 'O que fizemos',
+		consulted: 'Consultoria da Rubrion',
 		stack: 'Stack',
 		services: 'Serviços',
 		visit: 'Visitar site',
@@ -319,6 +324,7 @@ const pt: typeof en = {
 		tryDemo: 'Ver a demo',
 		npm: 'Ver no npm',
 		parts: 'As bibliotecas',
+		family: 'Os produtos',
 	},
 	build: {
 		kicker: 'Como construímos',
@@ -438,7 +444,7 @@ const pt: typeof en = {
 		lead: 'Perguntas comuns, respondidas.',
 		items: [
 			['Em quanto tempo vocês entregam?', 'Projetos padrão entram no ar em seis a dez semanas, da primeira conversa até a produção.'],
-			['Como funciona o preço?', 'Trabalho com preço fixo, mais o custo da sua própria infraestrutura, que mantemos baixo rodando na borda. Sem cobrança por usuário, sem aprisionamento e sem multa de saída.'],
+			['Como funciona o preço?', 'Trabalho com preço fixo, mais o custo da sua própria infraestrutura, que mantemos baixo dimensionando-a ao que o produto precisa. Sem cobrança por usuário, sem aprisionamento e sem multa de saída.'],
 			['O que vocês constroem é nosso?', 'Sim. Entregamos o código-fonte. Faça um fork, hospede você mesmo ou leve para dentro de casa quando quiser.'],
 			['Onde vocês hospedam?', 'Mantemos hospedagem gerenciada no Brasil, Europa-Oeste e EUA-Leste. Escolha a região pela latência e residência de dados, ou deixe que hospedemos nas três. Também cobrimos suporte de rede e infraestrutura e segurança em seus sistemas.'],
 			['O que vocês constroem?', 'Plataformas e portais, agentes de IA, dados e otimização, sites e nossos próprios produtos white-label. Web e mobile fullstack, com preço e prazo fixos.'],

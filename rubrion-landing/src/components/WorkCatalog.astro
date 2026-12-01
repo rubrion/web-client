@@ -91,7 +91,7 @@ const groups = (Object.keys(kinds) as Kind[])
 										)}
 									</div>
 								</a>
-								<p class="meta mt-5">{credits[w.credit].name}</p>
+								<p class="meta mt-5">{w.consultancy ? c.work.consulted : credits[w.credit].name}</p>
 								<h3 class="display mt-2 text-[1.45rem]">{l(w.name)}</h3>
 								<p class="mt-1 text-[0.85rem] font-bold text-ink-soft">{l(w.kind)}</p>
 								<p class="mt-2 text-[0.92rem]/6 text-ink-soft">{l(w.summary)}</p>
