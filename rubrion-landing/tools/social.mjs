@@ -10,7 +10,7 @@
  * Files: rubrion-<id>-<theme>-<lang>.jpg (JPEG keeps the grain under every
  * platform's limit), rubrion-icon-<theme>-<512|1024>.png.
  *
- * Needs Playwright (operations: the copy in ~/rubrion/cerne) and ImageMagick
+ * Needs Playwright (operations: the copy in ~/rubrion/gestus) and ImageMagick
  * (`convert`) to flatten to 24-bit and fit the 1 MB limits.
  *
  * Each asset has a safe box: the part no platform crops or covers with a
@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public/brand/social');
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PLAYWRIGHT ?? join(process.env.HOME, 'rubrion/cerne/node_modules/playwright'));
+const { chromium } = require(process.env.PLAYWRIGHT ?? join(process.env.HOME, 'rubrion/gestus/node_modules/playwright'));
 
 const font = (p) => pathToFileURL(join(root, 'node_modules/@fontsource', p)).href;
 const logo = readFileSync(join(root, 'public/brand/rubrion-logo-white.svg'), 'utf8').replace('fill="#FFFFFF"', 'fill="currentColor"');

@@ -1,10 +1,10 @@
 ---
 title: "agent-kit: um assistente de IA para qualquer app na Cloudflare, no npm"
-excerpt: "Extraímos o assistente que fizemos para o Cerne em dois pacotes de código aberto: um Worker de agentes com seu gateway, e um chat em React que mostra cada passo."
+excerpt: "Extraímos o assistente que fizemos para o Cerne (hoje Gestus) em dois pacotes de código aberto: um Worker de agentes com seu gateway, e um chat em React que mostra cada passo."
 date: 2026-10-30
 category: engineering
 minutes: 4
-cover: /work/cerne-1600.webp
+cover: /work/gestus-1600.webp
 ---
 
 > **Atualização, novembro de 2026:** o agent-kit agora se chama **[Beholder](/work/beholder)**, publicado como `@rubrion/beholder-server` e `@rubrion/beholder-react`. A API é a mesma; só os nomes dos pacotes mudaram.

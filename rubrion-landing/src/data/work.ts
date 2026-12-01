@@ -91,8 +91,8 @@ export const work: Work[] = [
 			pt: 'Todo agente que construímos começava com o mesmo encanamento: uma API que os clientes de chat entendem, memória, roteamento entre agentes, identidade, orçamento e uma interface de chat. Reescrever isso a cada projeto era lento e deixava cada um um pouco diferente.',
 		},
 		built: {
-			en: 'Two layers. @rubrion/mastra-cloudflare (GPL-3.0) is the base: agents as config, an OpenAI-compatible server with streaming, a planner across agents, Mastra memory on D1, Workers AI or any OpenAI-compatible model, and opt-in tools to read files, browse and run background jobs. Beholder (MIT) builds on it for in-app assistants: @rubrion/beholder-server adds the agent Worker and a gateway that decides who may ask, with budgets and plans; @rubrion/beholder-react adds the floating chat, the full assistant screen and the Beholder mascot. They power rubry.ai, Cerne and Equânime.',
-			pt: 'Duas camadas. @rubrion/mastra-cloudflare (GPL-3.0) é a base: agentes como configuração, um servidor compatível com a OpenAI com streaming, um planejador entre agentes, memória Mastra no D1, Workers AI ou qualquer modelo compatível com a OpenAI, e ferramentas opcionais para ler arquivos, navegar e rodar tarefas em segundo plano. O Beholder (MIT) se apoia nela para assistentes dentro do app: @rubrion/beholder-server traz o Worker de agentes e um gateway que decide quem pode perguntar, com orçamento e planos; @rubrion/beholder-react traz o chat flutuante, a tela de assistente completa e o mascote Beholder. Elas sustentam o rubry.ai, o Cerne e o Equânime.',
+			en: 'Two layers. @rubrion/mastra-cloudflare (GPL-3.0) is the base: agents as config, an OpenAI-compatible server with streaming, a planner across agents, Mastra memory on D1, Workers AI or any OpenAI-compatible model, and opt-in tools to read files, browse and run background jobs. Beholder (MIT) builds on it for in-app assistants: @rubrion/beholder-server adds the agent Worker and a gateway that decides who may ask, with budgets and plans; @rubrion/beholder-react adds the floating chat, the full assistant screen and the Beholder mascot. They power rubry.ai, Gestus and Equânime.',
+			pt: 'Duas camadas. @rubrion/mastra-cloudflare (GPL-3.0) é a base: agentes como configuração, um servidor compatível com a OpenAI com streaming, um planejador entre agentes, memória Mastra no D1, Workers AI ou qualquer modelo compatível com a OpenAI, e ferramentas opcionais para ler arquivos, navegar e rodar tarefas em segundo plano. O Beholder (MIT) se apoia nela para assistentes dentro do app: @rubrion/beholder-server traz o Worker de agentes e um gateway que decide quem pode perguntar, com orçamento e planos; @rubrion/beholder-react traz o chat flutuante, a tela de assistente completa e o mascote Beholder. Elas sustentam o rubry.ai, a Gestus e o Equânime.',
 		},
 		stack: ['Mastra', 'Cloudflare Workers', 'Workers AI', 'D1', 'Hono', 'React', 'TypeScript'],
 		services: ['agents'],
@@ -274,27 +274,27 @@ export const work: Work[] = [
 		repo: 'https://github.com/MonDesa/mondesa-web-client',
 	},
 	{
-		slug: 'cerne',
-		name: { en: 'Cerne', pt: 'Cerne' },
+		slug: 'gestus',
+		name: { en: 'Gestus', pt: 'Gestus' },
 		credit: 'rubrion',
 		type: 'saas',
-		kind: { en: 'Project intelligence for architecture firms', pt: 'Inteligência de projeto para escritórios de arquitetura' },
+		kind: { en: 'AI for architecture firms', pt: 'IA para escritórios de arquitetura' },
 		summary: {
-			en: 'Method, checklists and review for architecture projects, moved off a single SQLite file onto the edge.',
-			pt: 'Método, conferência e revisão de projetos de arquitetura, migrados de um arquivo SQLite para a borda.',
+			en: 'The architect’s AI: it remembers deadlines and meeting notes, checks drawings against the rules and the brief, organises phases and hours, and warns when a phase runs late.',
+			pt: 'A IA do arquiteto: lembra prazos e o que ficou combinado, confere pranchas contra o regulamento e o briefing, organiza fases e horas e avisa quando uma fase atrasa.',
 		},
 		problem: {
-			en: 'A legacy app on one database file couldn’t serve a growing team or be tested safely.',
-			pt: 'Um app legado num único arquivo de banco não atendia uma equipe crescente nem podia ser testado com segurança.',
+			en: 'As an architecture firm grows, the method lives in people’s heads: deadlines slip, drawings leave unchecked and hours run over before anyone notices.',
+			pt: 'Quando o escritório de arquitetura cresce, o método fica na cabeça das pessoas: prazos escapam, pranchas saem sem conferência e as horas estouram antes que alguém perceba.',
 		},
 		built: {
-			en: 'A Hono API on Workers with D1 and Drizzle migrations, an Astro host for the existing UI, an import tool for the old data and Playwright end-to-end tests.',
-			pt: 'Uma API em Hono nos Workers com D1 e migrações Drizzle, um host em Astro para a interface existente, uma ferramenta de importação dos dados antigos e testes ponta a ponta com Playwright.',
+			en: 'Five Workers: a Hono API on D1, an assistant of Mastra agents on Workers AI (@rubrion/mastra-cloudflare) with read-only tools over each office’s data, an Astro and React app, an admin behind Cloudflare Access and the site; plus an Android app, a 14-day trial and Playwright end-to-end tests with accessibility checks. It began as Cerne, a legacy app moved off a single SQLite file, and was rebranded as Gestus.',
+			pt: 'Cinco Workers: uma API em Hono com D1, um assistente de agentes Mastra no Workers AI (@rubrion/mastra-cloudflare) com ferramentas somente leitura sobre os dados de cada escritório, um app em Astro e React, um painel interno atrás do Cloudflare Access e o site; mais um app Android, teste de 14 dias e testes ponta a ponta com Playwright e verificação de acessibilidade. Começou como Cerne, um app legado migrado de um único arquivo SQLite, e virou Gestus.',
 		},
-		stack: ['Hono', 'D1', 'Drizzle', 'Astro', 'Playwright'],
-		services: ['platforms', 'data'],
-		url: 'https://cerne.arq.br',
-		image: 'cerne',
+		stack: ['Hono', 'D1', 'Mastra', 'Workers AI', 'Astro', 'React', 'Capacitor', 'Playwright'],
+		services: ['platforms', 'agents', 'data'],
+		url: 'https://gestus.app.br',
+		image: 'gestus',
 		hero: 9,
 	},
 	{
@@ -361,8 +361,8 @@ export const work: Work[] = [
 			pt: 'Colocar um assistente dentro de um produto envolve identidade, clientes, orçamento e uma interface de chat, e cada app reconstruía tudo isso em volta dos seus agentes.',
 		},
 		built: {
-			en: 'Extracted from the Cerne assistant into two npm packages: @rubrion/beholder-server (createAgentWorker: Mastra agents with D1 memory, per-tenant context and token cost; createAgentGateway: Hono routes that decide who may ask, with budgets, plans and bring-your-own-key) and @rubrion/beholder-react (a floating ChatBox and a full AssistantScreen, with file attachments the agent reads through the gateway, and the Beholder mascot whose eyes follow the cursor), plus a deployable template behind Cloudflare Access. MIT.',
-			pt: 'Extraído do assistente do Cerne em dois pacotes no npm: @rubrion/beholder-server (createAgentWorker: agentes Mastra com memória no D1, contexto por cliente e custo em tokens; createAgentGateway: rotas Hono que decidem quem pode perguntar, com orçamento, planos e chave própria) e @rubrion/beholder-react (um ChatBox flutuante e uma AssistantScreen de página inteira, com anexos que o agente lê pelo gateway, e o mascote Beholder, cujos olhos seguem o cursor), mais um template pronto para publicar atrás do Cloudflare Access. MIT.',
+			en: 'Extracted from the Gestus assistant into two npm packages: @rubrion/beholder-server (createAgentWorker: Mastra agents with D1 memory, per-tenant context and token cost; createAgentGateway: Hono routes that decide who may ask, with budgets, plans and bring-your-own-key) and @rubrion/beholder-react (a floating ChatBox and a full AssistantScreen, with file attachments the agent reads through the gateway, and the Beholder mascot whose eyes follow the cursor), plus a deployable template behind Cloudflare Access. MIT.',
+			pt: 'Extraído do assistente da Gestus em dois pacotes no npm: @rubrion/beholder-server (createAgentWorker: agentes Mastra com memória no D1, contexto por cliente e custo em tokens; createAgentGateway: rotas Hono que decidem quem pode perguntar, com orçamento, planos e chave própria) e @rubrion/beholder-react (um ChatBox flutuante e uma AssistantScreen de página inteira, com anexos que o agente lê pelo gateway, e o mascote Beholder, cujos olhos seguem o cursor), mais um template pronto para publicar atrás do Cloudflare Access. MIT.',
 		},
 		stack: ['Mastra', 'Cloudflare Workers', 'D1', 'Hono', 'React'],
 		services: ['agents'],
@@ -522,9 +522,9 @@ export const kinds: Record<Kind, L> = {
 
 /** The home page's examples per service: Rubrion's own work only (see ownWork). */
 export const serviceCases: Record<Service, string[]> = {
-	platforms: ['cerne', 'curriclean', 'bioexame'],
+	platforms: ['gestus', 'curriclean', 'bioexame'],
 	agents: ['rubry', 'brad', 'beholder'],
-	data: ['equanime', 'cerne'],
+	data: ['equanime', 'gestus'],
 	sites: ['advogue', 'vet-clinic-template', 'mondesa'],
 	products: ['edgeletter', 'rubrion-store'],
 };
