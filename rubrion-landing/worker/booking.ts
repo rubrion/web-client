@@ -19,9 +19,12 @@
  * BOOKING_CALENDARS (a secret, since this repo is public) lists the calendars
  * checked for busy times, comma-separated: `primary` plus the other Google
  * accounts, each of which shares its free/busy with samuel@rubrion.ai. One
- * Google reports as notFound (its account deleted) is skipped with a warning;
- * any other read error (sharing revoked, outage) fails the whole check rather
- * than risk a double booking. Events are always created on `primary`.
+ * Google reports as notFound is skipped with a warning and its busy times are
+ * ignored. Google gives notFound both for a deleted account and for one that
+ * stopped sharing its free/busy, so a revoked share lets slots through that
+ * calendar would have blocked: watch for the warning. Any other read error
+ * (an outage) fails the whole check rather than risk a double booking. Events
+ * are always created on `primary`.
  */
 export interface BookingEnv {
 	GOOGLE_CLIENT_ID: string;
@@ -83,15 +86,14 @@ async function busy(env: BookingEnv, from: number, to: number) {
 	if (!res.ok) throw new Error(`google freebusy ${res.status}`);
 	const j = (await res.json()) as { calendars: Record<string, { busy?: { start: string; end: string }[]; errors?: { reason: string }[] }> };
 	const all = Object.entries(j.calendars);
-	// A calendar that no longer exists (its account deleted) is skipped with a
-	// warning; slots come from the ones still there.
+	// notFound (account deleted, or free/busy no longer shared: Google doesn't
+	// tell them apart) is skipped with a warning; slots come from the rest.
 	const notFound = (c: { errors?: { reason: string }[] }) => !!c.errors?.length && c.errors.every((e) => e.reason === 'notFound');
 	const gone = all.filter(([, c]) => notFound(c));
 	if (gone.length) console.warn(`google freebusy: skipping ${gone.map(([id]) => id).join(', ')} (notFound)`);
 	const read = all.filter(([, c]) => !notFound(c));
 	if (!read.length) throw new Error('google freebusy: no calendar found');
-	// Any other error (a calendar that exists but can't be read right now)
-	// still fails the whole check rather than risk a double booking.
+	// Any other error (a calendar that can't be read right now) still fails the whole check rather than risk a double booking.
 	const broken = read.filter(([, c]) => c.errors?.length);
 	if (broken.length) throw new Error(`google freebusy: can't read ${broken.map(([id, c]) => `${id} (${c.errors![0].reason})`).join(', ')}`);
 	return read.flatMap(([, c]) => c.busy ?? []).map((b) => [Date.parse(b.start) - BUFFER_MIN * MIN, Date.parse(b.end) + BUFFER_MIN * MIN]);
