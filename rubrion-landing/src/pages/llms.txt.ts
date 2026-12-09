@@ -26,7 +26,7 @@ ${services.join('\n')}
 
 - **EdgeLetter**: ${c.products.edgeletter} https://edgeletter.blog
 - **CurriClean**: ${c.products.curriclean} https://curriclean.com
-- **Rubry / Brad**: ${c.products.rubotText} https://rubry.ai, https://docs.rubry.ai, https://brad.rubrion.ai
+- **Rubry / Brad**: ${c.products.rubotText} https://rubry.ai, https://docs.rubry.ai, https://brad.app.br
 
 ## ${c.work.kicker}
 

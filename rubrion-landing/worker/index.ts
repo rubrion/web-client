@@ -66,7 +66,7 @@ export default {
 		// /products merged into /work.
 		if (pathname === '/products' || pathname === '/products.html') return Response.redirect(new URL('/work', req.url).href, 301);
 		// Retired cases: MT2 Allocation (once Dynamication), the MT2 Data builds and the LMS.
-		if (/^\/work\/(dynamication|mt2-allocation|mt2-data-site|colmeia|dexplan|lms)(\.html)?$/.test(pathname)) return Response.redirect(new URL('/work', req.url).href, 301);
+		if (/^\/work\/(dynamication|mt2-allocation|mt2-data-site|colmeia|dexplan|lms|geo-brand-monitor)(\.html)?$/.test(pathname)) return Response.redirect(new URL('/work', req.url).href, 301);
 		// Cerne was renamed Gestus.
 		if (/^\/work\/cerne(\.html)?$/.test(pathname)) return Response.redirect(new URL('/work/gestus', req.url).href, 301);
 		// Animally is now told inside the vet clinic template's case.
