@@ -63,6 +63,19 @@ const ld = {
 						<h2 class="eyebrow">{w.consultancy ? c.work.did : c.work.built}</h2>
 						<p class="mt-5">{l(w.built)}</p>
 					</div>
+					{w.details && (
+						<div data-reveal>
+							<h2 class="eyebrow">{c.work.how}</h2>
+							<dl class="mt-5 space-y-8">
+								{w.details.map((d) => (
+									<div>
+										<dt class="display text-[1.25rem] text-ink">{l(d.title)}</dt>
+										<dd class="mt-2">{l(d.text)}</dd>
+									</div>
+								))}
+							</dl>
+						</div>
+					)}
 				</div>
 				<aside class="space-y-8 md:border-l md:border-hair md:pl-8" data-reveal>
 					<div>

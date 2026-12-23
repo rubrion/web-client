@@ -72,6 +72,7 @@ const en = {
 		npm: 'View on npm',
 		parts: 'The libraries',
 		family: 'The products',
+		how: 'How it works',
 	},
 	build: {
 		kicker: 'How we build',
@@ -325,6 +326,7 @@ const pt: typeof en = {
 		npm: 'Ver no npm',
 		parts: 'As bibliotecas',
 		family: 'Os produtos',
+		how: 'Como funciona',
 	},
 	build: {
 		kicker: 'Como construímos',

@@ -43,6 +43,8 @@ export interface Work {
 	family?: boolean;
 	/** A video for the case page, in place of the picture (public/video/<video>-<lang>.{mp4,webp}). */
 	video?: string;
+	/** How it works, in detail: short sections on the case page, under what we built. */
+	details?: { title: L; text: L }[];
 	/** Rubrion advised on it (consultancy) rather than built it: the case says so. */
 	consultancy?: boolean;
 }
@@ -98,6 +100,22 @@ export const work: Work[] = [
 			en: 'Two layers. @rubrion/mastra-cloudflare (GPL-3.0) is the base: agents as config, an OpenAI-compatible server with streaming, a planner across agents, Mastra memory on D1, Workers AI or any OpenAI-compatible model, and opt-in tools to read files, browse and run background jobs. Beholder (MIT) builds on it for in-app assistants: @rubrion/beholder-server adds the agent Worker and a gateway that decides who may ask, with budgets and plans; @rubrion/beholder-react adds the floating chat, the full assistant screen and the Beholder mascot. They power rubry.ai, Gestus and Equânime.',
 			pt: 'Duas camadas. @rubrion/mastra-cloudflare (GPL-3.0) é a base: agentes como configuração, um servidor compatível com a OpenAI com streaming, um planejador entre agentes, memória Mastra no D1, Workers AI ou qualquer modelo compatível com a OpenAI, e ferramentas opcionais para ler arquivos, navegar e rodar tarefas em segundo plano. O Beholder (MIT) se apoia nela para assistentes dentro do app: @rubrion/beholder-server traz o Worker de agentes e um gateway que decide quem pode perguntar, com orçamento e planos; @rubrion/beholder-react traz o chat flutuante, a tela de assistente completa e o mascote Beholder. Elas sustentam o rubry.ai, a Gestus e o Equânime.',
 		},
+		details: [
+			{
+				title: { en: 'Limits you can see', pt: 'Limites que dá para ver' },
+				text: {
+					en: 'By default a reply may take up to 5 tool rounds and “auto” may split a request across up to 3 agents; both are settings. Every reply reports its token usage, summed over the planner, every agent and every tool round.',
+					pt: 'Por padrão, uma resposta pode usar até 5 rodadas de ferramentas e o “auto” pode dividir um pedido entre até 3 agentes; os dois são configuráveis. Cada resposta informa o uso de tokens, somando o planejador, cada agente e cada rodada de ferramenta.',
+				},
+			},
+			{
+				title: { en: 'Tools that stay opt-in', pt: 'Ferramentas só quando você liga' },
+				text: {
+					en: 'The file tool hands long documents to the model one section at a time. The browser tool opens up to 3 public pages per call and blocks private addresses. Long work runs as a background job. An agent has none of these until you add them.',
+					pt: 'A ferramenta de arquivos entrega documentos longos ao modelo uma seção por vez. A de navegador abre até 3 páginas públicas por chamada e bloqueia endereços privados. Trabalho longo roda em segundo plano. O agente não tem nenhuma delas até você adicionar.',
+				},
+			},
+		],
 		stack: ['Mastra', 'Cloudflare Workers', 'Workers AI', 'D1', 'Hono', 'React', 'TypeScript'],
 		services: ['agents'],
 		url: 'https://www.npmjs.com/org/rubrion',
@@ -175,6 +193,22 @@ export const work: Work[] = [
 			en: 'Agents on Mastra: a writer that drafts a blog post and a post per network from the site’s own pages, a fact-checker that flags unsupported claims, the owner’s assistant on WhatsApp (list, edit, approve or reject drafts, quick copy and banners) and a front desk that answers the business’s contacts. Drafts follow a per-tenant brand kit, run as scheduled background jobs and publish to the blog and newsletter on EdgeLetter and to LinkedIn, Instagram, Threads, Facebook, X, Bluesky, Mastodon, Discord, Telegram and DEV, with one-tap sharing for Reddit, Hacker News and Medium. What a chat may do comes from the sender’s WhatsApp identity, never from what it says, and approving from the chat takes two separate messages, so one injected message can’t publish. An MCP server (OAuth sign-in, no API key) opens the same pipeline to Claude, ChatGPT, Cursor or any MCP client: the owner’s own AI reads the site’s pages and the brand kit, writes and fixes drafts, and publishes or schedules one only when asked, while Brad draws the covers and fact-checks every claim. Workers AI by default, or any OpenAI-compatible model.',
 			pt: 'Agentes em Mastra: um redator que escreve um post de blog e um post por rede a partir das páginas do próprio site, um verificador que aponta afirmações sem base, o assistente do dono no WhatsApp (listar, editar, aprovar ou recusar rascunhos, textos rápidos e banners) e um atendente que responde os contatos do negócio. Os rascunhos seguem o kit de marca de cada cliente, rodam como tarefas agendadas em segundo plano e publicam no blog e na newsletter do EdgeLetter e no LinkedIn, Instagram, Threads, Facebook, X, Bluesky, Mastodon, Discord, Telegram e DEV, com compartilhamento em um toque para Reddit, Hacker News e Medium. O que cada conversa pode fazer vem da identidade de quem manda no WhatsApp, nunca do que a mensagem diz, e aprovar pelo chat exige duas mensagens separadas, então uma mensagem injetada não consegue publicar. Um servidor MCP (login por OAuth, sem chave de API) abre o mesmo fluxo para o Claude, o ChatGPT, o Cursor ou qualquer cliente MCP: a IA do próprio dono lê as páginas do site e o kit de marca, escreve e corrige rascunhos, e só publica ou agenda quando ele pede, enquanto o Brad desenha as capas e verifica cada afirmação. Workers AI por padrão, ou qualquer modelo compatível com a OpenAI.',
 		},
+		details: [
+			{
+				title: { en: 'Your own AI as the writer', pt: 'A sua IA como redatora' },
+				text: {
+					en: 'Connect Claude, ChatGPT, Cursor or another MCP client once, sign in and pick a brand. Your AI gets the site’s pages, the brand kit and each network’s limits, and writes the blog post and one text per network. One connection works on one brand and can be cut off at any time.',
+					pt: 'Conecte o Claude, o ChatGPT, o Cursor ou outro cliente MCP uma vez, entre e escolha a marca. A sua IA recebe as páginas do site, o kit de marca e os limites de cada rede, e escreve o post do blog e um texto por rede. Cada conexão vale para uma marca e pode ser desligada a qualquer momento.',
+				},
+			},
+			{
+				title: { en: 'What it can’t do on its own', pt: 'O que ela não faz sozinha' },
+				text: {
+					en: 'Every draft is checked against the pages it was written from, and only Brad’s checker can mark it as passed. A draft with open issues isn’t published unless the owner says so. The AI can’t change WhatsApp, models or keys, or see other brands.',
+					pt: 'Todo rascunho é conferido com as páginas de onde saiu, e só o verificador do Brad pode marcá-lo como aprovado. Um rascunho com pendências não é publicado a menos que o dono mande. A IA não muda WhatsApp, modelos ou chaves, nem vê outras marcas.',
+				},
+			},
+		],
 		stack: ['Mastra', 'TypeScript', 'Hono', 'D1', 'Astro', 'WhatsApp', 'EdgeLetter', 'MCP'],
 		services: ['agents'],
 		url: 'https://brad.app.br',
@@ -198,6 +232,29 @@ export const work: Work[] = [
 			en: 'A Hono API on Cloudflare Workers with D1 and KV, Workers AI for schema-validated analysis, PDF upload, and a Next.js 16 app on Workers with a drag-and-drop pipeline. Free credit every day, Stripe packs for more, sign-in by email or Google and GitHub, English and Portuguese. The CV is never stored, only a hash of it. Jobs for you matches the CV against open postings from company career pages and job boards, refreshed every day: mostly Brazil, plus Portugal, the US and Europe. An MCP server (OAuth sign-in, no key to paste) lets Claude, ChatGPT or any MCP client find jobs, read a full posting and save it to the board; finding and reading jobs is free, and a CurriClean fit analysis or tailored CV uses credits.',
 			pt: 'Uma API em Hono no Cloudflare Workers com D1 e KV, Workers AI para a análise validada por schema, upload de PDF, e um app em Next.js 16 no Workers com quadro de candidaturas arrastável. Crédito grátis todo dia, pacotes pelo Stripe para mais, login por e-mail ou Google e GitHub, em inglês e português. O currículo nunca é guardado, só um hash dele. Vagas para você compara o currículo com vagas abertas em páginas de carreira e sites de vagas, atualizadas todo dia: a maioria no Brasil, além de Portugal, EUA e Europa. Um servidor MCP (login por OAuth, sem chave para colar) deixa o Claude, o ChatGPT ou qualquer cliente MCP achar vagas, ler o anúncio completo e salvar no quadro; achar e ler vagas é grátis, e a análise de aderência ou o currículo adaptado do CurriClean usam créditos.',
 		},
+		details: [
+			{
+				title: { en: 'Jobs from your own AI', pt: 'Vagas pela sua própria IA' },
+				text: {
+					en: 'Connect Claude or ChatGPT, share your CV in the chat and ask for jobs that fit. Your AI gets open postings from CurriClean, reads the full text, compares it with your CV using its own model, and saves the ones you like to your board. The CV is used for each request and not stored.',
+					pt: 'Conecte o Claude ou o ChatGPT, mande o currículo no chat e peça vagas que combinem. A sua IA recebe vagas abertas do CurriClean, lê o anúncio completo, compara com o currículo usando o próprio modelo e salva no quadro as que você gostar. O currículo é usado em cada pedido e não é guardado.',
+				},
+			},
+			{
+				title: { en: 'Two depths of checking', pt: 'Dois níveis de análise' },
+				text: {
+					en: 'A quick read by your own AI is free and good for going through many jobs. A CurriClean analysis uses credits and stays on the application: a score from 0 to 100, strengths, gaps and likely interview questions, then CV bullets rewritten for the gaps.',
+					pt: 'A leitura rápida pela sua IA é grátis e serve para passar por muitas vagas. A análise do CurriClean usa créditos e fica na candidatura: nota de 0 a 100, pontos fortes, lacunas e prováveis perguntas de entrevista, depois os tópicos do currículo reescritos para as lacunas.',
+				},
+			},
+			{
+				title: { en: 'Where the jobs come from', pt: 'De onde vêm as vagas' },
+				text: {
+					en: 'Over 90,000 open postings in December 2026, from company career pages and job boards such as Gupy, Greenhouse, Ashby, Lever and ITJobs.pt.',
+					pt: 'Mais de 90 mil vagas abertas em dezembro de 2026, de páginas de carreira e sites de vagas como Gupy, Greenhouse, Ashby, Lever e ITJobs.pt.',
+				},
+			},
+		],
 		stack: ['Cloudflare Workers', 'Hono', 'D1', 'Workers AI', 'Next.js', 'Stripe', 'MCP'],
 		services: ['agents', 'products'],
 		url: 'https://curriclean.com',
@@ -223,6 +280,29 @@ export const work: Work[] = [
 			en: 'A self-serve platform on one Cloudflare Worker (Astro SSR, D1, R2, Queues): sign-up gives <handle>.edgeletter.blog, a Markdown editor with media and an optional AI proofread, double opt-in and one-click unsubscribe, queued sending through Resend with a per-recipient ledger, open and click stats, Stripe plans, and custom domains on Pro through Cloudflare for SaaS.',
 			pt: 'Uma plataforma self-service em um só Worker da Cloudflare (Astro SSR, D1, R2, Queues): o cadastro dá <handle>.edgeletter.blog, um editor em Markdown com mídia e revisão opcional por IA, confirmação dupla e descadastro em um clique, envio em fila pela Resend com registro por destinatário, estatísticas de abertura e clique, planos pelo Stripe e domínio próprio no Pro via Cloudflare for SaaS.',
 		},
+		details: [
+			{
+				title: { en: 'How a send works', pt: 'Como funciona um envio' },
+				text: {
+					en: 'Publishing records a campaign and puts the recipients on a queue in batches of up to 100, sent through Resend’s batch API. Every recipient has a row in a ledger: sending, sent, failed or skipped. The campaign’s numbers are counted from those rows.',
+					pt: 'Publicar registra uma campanha e põe os destinatários em uma fila, em lotes de até 100, enviados pela API de lotes do Resend. Cada destinatário tem uma linha em um registro: enviando, enviado, com falha ou pulado. Os números da campanha são contados a partir dessas linhas.',
+				},
+			},
+			{
+				title: { en: 'Why nobody gets it twice', pt: 'Por que ninguém recebe duas vezes' },
+				text: {
+					en: 'If a batch is retried, recipients already finished are skipped, and the batch carries a key made from the campaign and its exact recipients, so Resend refuses to send the same batch again. Only temporary failures are retried.',
+					pt: 'Se um lote é repetido, quem já terminou é pulado, e o lote leva uma chave feita da campanha e dos destinatários exatos, então o Resend não envia o mesmo lote de novo. Só falhas temporárias são repetidas.',
+				},
+			},
+			{
+				title: { en: 'A clean list', pt: 'Uma lista limpa' },
+				text: {
+					en: 'Readers confirm by email before they join and leave in one click. Addresses that bounce or complain stop receiving. Posts also go out by RSS.',
+					pt: 'O leitor confirma por e-mail antes de entrar e sai com um clique. Endereços que voltam ou reclamam param de receber. Os posts também saem por RSS.',
+				},
+			},
+		],
 		stack: ['Astro', 'Cloudflare Workers', 'D1', 'R2', 'Queues', 'Resend', 'Stripe'],
 		services: ['products', 'sites'],
 		url: 'https://edgeletter.blog',
@@ -295,6 +375,29 @@ export const work: Work[] = [
 			en: 'Five Workers: a Hono API on D1, an assistant of Mastra agents on Workers AI (@rubrion/mastra-cloudflare) with read-only tools over each office’s data, an Astro and React app, an admin behind Cloudflare Access and the site; plus apps for Android, iPhone and iPad, Windows, macOS and Linux (Google Play, App Store, Microsoft Store and direct downloads) that stay in step with the browser, a 14-day trial with no card and Playwright end-to-end tests with accessibility checks. It began as Cerne, a legacy app moved off a single SQLite file, and was rebranded as Gestus.',
 			pt: 'Cinco Workers: uma API em Hono com D1, um assistente de agentes Mastra no Workers AI (@rubrion/mastra-cloudflare) com ferramentas somente leitura sobre os dados de cada escritório, um app em Astro e React, um painel interno atrás do Cloudflare Access e o site; mais apps para Android, iPhone e iPad, Windows, macOS e Linux (Google Play, App Store, Microsoft Store e download direto) sempre em dia com o navegador, teste de 14 dias sem cartão e testes ponta a ponta com Playwright e verificação de acessibilidade. Começou como Cerne, um app legado migrado de um único arquivo SQLite, e virou Gestus.',
 		},
+		details: [
+			{
+				title: { en: 'Status that comes from the drawings', pt: 'Status que vem das pranchas' },
+				text: {
+					en: 'Publish every drawing in a deliverable and the deliverable is published; nobody updates it by hand. Each revision (R01, R02…) keeps a note of what changed, on the drawing itself, and each drawing has a checklist to go through before it reaches the client.',
+					pt: 'Publicou todas as pranchas de um entregável, o entregável está publicado; ninguém atualiza à mão. Cada revisão (R01, R02…) guarda o que mudou, na própria prancha, e cada prancha tem uma lista de conferência antes de ir para o cliente.',
+				},
+			},
+			{
+				title: { en: 'Hours against the budget', pt: 'Horas contra o orçado' },
+				text: {
+					en: 'Hours are planned and then confirmed per project and phase, and compared with the hours budgeted. Gestus warns when a phase runs late, when hours pass the budget and when there is an appointment today.',
+					pt: 'As horas são planejadas e depois confirmadas por projeto e fase, e comparadas com as horas orçadas. A Gestus avisa quando uma fase atrasa, quando as horas passam do orçado e quando há compromisso no dia.',
+				},
+			},
+			{
+				title: { en: 'At the desk and on site', pt: 'Na prancheta e no canteiro' },
+				text: {
+					en: 'The same Gestus runs in the browser, on Android, on iPhone and iPad, and on Windows, macOS and Linux. What changes on one shows up on the others right away.',
+					pt: 'A mesma Gestus roda no navegador, no Android, no iPhone e iPad, e no Windows, macOS e Linux. O que muda em um aparece nos outros na hora.',
+				},
+			},
+		],
 		stack: ['Hono', 'D1', 'Mastra', 'Workers AI', 'Astro', 'React', 'Capacitor', 'Playwright'],
 		services: ['platforms', 'agents', 'data'],
 		url: 'https://gestus.app.br',
@@ -319,6 +422,29 @@ export const work: Work[] = [
 			en: 'One engine and one database behind a family of products, each with its own domain, brand and words: clients book from the business’s link, the business runs everything from the phone. Bookings run inside a Durable Object per business, so two clients never take the same slot. The first two niches are barbershops and tattoo studios.',
 			pt: 'Um só motor e um só banco por trás de uma família de produtos, cada um com domínio, marca e vocabulário próprios: o cliente agenda pelo link do negócio, e o negócio faz tudo pelo celular. Os agendamentos rodam num Durable Object por negócio, então dois clientes nunca pegam o mesmo horário. Os dois primeiros nichos são barbearias e estúdios de tatuagem.',
 		},
+		details: [
+			{
+				title: { en: 'One engine, a pack per trade', pt: 'Um motor, um pacote por ramo' },
+				text: {
+					en: 'Everything that differs between trades sits in one pack: domain, brand, vocabulary, starter services and hours, page theme and which features are on. A barbershop opens with a 30-minute cut and a 60-minute cut and beard; a tattoo studio opens with a free consultation, a small tattoo and a 3-hour session.',
+					pt: 'Tudo o que muda de um ramo para outro fica em um pacote: domínio, marca, vocabulário, serviços e horários iniciais, tema da página e quais recursos estão ligados. A barbearia começa com corte de 30 minutos e corte e barba de 60; o estúdio de tatuagem começa com avaliação grátis, tattoo pequena e sessão de 3 horas.',
+				},
+			},
+			{
+				title: { en: 'Why two clients never get the same slot', pt: 'Por que dois clientes nunca pegam o mesmo horário' },
+				text: {
+					en: 'Each business has its own Durable Object on Cloudflare, with its own SQLite database. Checking for an overlap and writing the booking happen in one synchronous step inside it, so the second request sees the first one’s booking.',
+					pt: 'Cada negócio tem o próprio Durable Object na Cloudflare, com o próprio banco SQLite. Conferir se há conflito e gravar o agendamento acontecem em um único passo síncrono dentro dele, então o segundo pedido já enxerga o agendamento do primeiro.',
+				},
+			},
+			{
+				title: { en: 'Where it runs', pt: 'Onde roda' },
+				text: {
+					en: 'barbearia.plus and tattoo.plus are served by the same Worker. Each business gets its own address under its product’s domain, and on Pro can use its own domain.',
+					pt: 'barbearia.plus e tattoo.plus são atendidos pelo mesmo Worker. Cada negócio ganha o próprio endereço no domínio do produto e, no Pro, pode usar o seu próprio domínio.',
+				},
+			},
+		],
 		stack: ['Astro', 'React', 'D1', 'Durable Objects', 'Drizzle', 'AbacatePay', 'Capacitor'],
 		services: ['products', 'platforms'],
 		url: 'https://plus.rubrion.ai',
@@ -344,6 +470,29 @@ export const work: Work[] = [
 			en: 'One Worker serves every niche of the Rubrion Plus family: each business gets a booking page at its own link, a WhatsApp attendant that books times, Google Calendar sync, a walk-in queue checked by location, and finances per professional (receipts, tips, commission or chair rent, card fees, reports and CSV). Bookings run inside a Durable Object per business, so two clients never take the same slot. Free to start; Pro through AbacatePay.',
 			pt: 'Um só Worker atende todos os nichos da família Rubrion Plus: cada negócio ganha uma página de agendamento no próprio link, um atendente no WhatsApp que marca horários, sincronia com o Google Agenda, fila por ordem de chegada conferida pela localização e finanças por profissional (recebimentos, gorjetas, comissão ou aluguel de cadeira, taxas de cartão, relatórios e CSV). Os agendamentos rodam num Durable Object por negócio, então dois clientes nunca pegam o mesmo horário. Grátis para começar; Pro pelo AbacatePay.',
 		},
+		details: [
+			{
+				title: { en: 'Walk-in days', pt: 'Dias de ordem de chegada' },
+				text: {
+					en: 'One switch turns the booking page into a queue. New bookings stop online and on WhatsApp, the ones already made stay, and clients join from their phone only when they are at the shop: the server checks the distance once, within 50 to 300 metres set by the shop, and never stores the location. The queue shows an estimated wait for the chosen barber or for whoever is free first.',
+					pt: 'Uma chave transforma a página de agendamento em fila. Novos agendamentos param no site e no WhatsApp, os já marcados continuam, e o cliente entra pelo celular só quando está na barbearia: o servidor confere a distância uma vez, dentro de 50 a 300 metros definidos pela barbearia, e nunca guarda a localização. A fila mostra a espera estimada para o barbeiro escolhido ou para quem ficar livre primeiro.',
+				},
+			},
+			{
+				title: { en: 'Paying each barber', pt: 'Quanto pagar a cada barbeiro' },
+				text: {
+					en: 'Each barber is on commission, with exceptions per service, on chair rent by week or month, or on no split. Tips always go to the barber. Card fees are paid by the shop or taken off before the commission. The report shows what the shop keeps after fees, team and expenses, and how much to pay each person.',
+					pt: 'Cada barbeiro fica em comissão, com exceções por serviço, em aluguel de cadeira por semana ou mês, ou sem divisão. A gorjeta é sempre do barbeiro. As taxas de cartão ficam com a barbearia ou saem antes da comissão. O relatório mostra o que sobra para a barbearia depois de taxas, equipe e despesas, e quanto pagar a cada um.',
+				},
+			},
+			{
+				title: { en: 'Free and Pro', pt: 'Grátis e Pro' },
+				text: {
+					en: 'Free covers bookings, a team of up to 3, taking payments and the day’s totals. Pro adds periods and reports, pay settings, expenses, CSV, the WhatsApp attendant and a team of up to 10.',
+					pt: 'O grátis cobre agendamentos, equipe de até 3, registrar recebimentos e os totais do dia. O Pro acrescenta períodos e relatórios, regras de pagamento, despesas, CSV, o atendente no WhatsApp e equipe de até 10.',
+				},
+			},
+		],
 		stack: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects', 'AbacatePay'],
 		services: ['products', 'platforms'],
 		url: 'https://barbearia.plus',
@@ -367,6 +516,29 @@ export const work: Work[] = [
 			en: 'Same engine as Barbearia Plus, with a tattoo pack: sessions instead of cuts, and Pix deposits (BR Code with the exact amount, no payment provider or fee). Unpaid holds expire and free the time; the studio confirms the deposit on the agenda and it counts as a receipt.',
 			pt: 'O mesmo motor do Barbearia Plus, com o pacote de tatuagem: sessões em vez de cortes e sinal via Pix (BR Code com o valor exato, sem intermediário nem taxa). Reservas não pagas expiram e liberam o horário; o estúdio confirma o sinal na agenda e ele conta como recebimento.',
 		},
+		details: [
+			{
+				title: { en: 'How the deposit works', pt: 'Como funciona o sinal' },
+				text: {
+					en: 'The studio sets its own Pix key, a percentage of the session or a fixed amount, and a deadline of 1, 2, 6, 12 or 24 hours. When a client books, the time is held and they see the amount, the deadline, a QR code and a Pix code to copy. The money goes straight to the studio’s account.',
+					pt: 'O estúdio define a própria chave Pix, uma porcentagem da sessão ou um valor fixo, e um prazo de 1, 2, 6, 12 ou 24 horas. Quando o cliente agenda, o horário fica reservado e ele vê o valor, o prazo, um QR code e um código Pix para copiar. O dinheiro vai direto para a conta do estúdio.',
+				},
+			},
+			{
+				title: { en: 'Paid, or free again', pt: 'Pago, ou livre de novo' },
+				text: {
+					en: 'The studio gets a WhatsApp notice that a deposit is pending and taps “deposit received” when the Pix arrives. That confirms the session, sends it to Google Calendar and leaves only the rest to charge on the day. If nobody pays by the deadline, the time opens up again.',
+					pt: 'O estúdio recebe um aviso no WhatsApp de que há sinal pendente e toca em “Sinal recebido” quando o Pix cai. Isso confirma a sessão, manda para o Google Agenda e deixa só o restante para cobrar no dia. Se ninguém paga até o prazo, o horário volta a ficar livre.',
+				},
+			},
+			{
+				title: { en: 'Made for sessions', pt: 'Feito para sessões' },
+				text: {
+					en: 'Free consultations ask for no deposit. The WhatsApp attendant asks for the idea, the size and the place on the body, quotes only prices the studio has listed, and sends custom work to a consultation.',
+					pt: 'Avaliações grátis não pedem sinal. O atendente no WhatsApp pergunta a ideia, o tamanho e o local do corpo, só informa preços que o estúdio cadastrou e manda arte personalizada para uma avaliação.',
+				},
+			},
+		],
 		stack: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects', 'AbacatePay'],
 		services: ['products', 'platforms'],
 		url: 'https://tattoo.plus',
