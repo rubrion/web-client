@@ -39,7 +39,7 @@ export interface Work {
 	heroImage?: string;
 	/** A showcase of other entries (their slugs): its page links to them, and it stays out of the catalogue and counts. */
 	parts?: string[];
-	/** For a showcase: list it in the catalogue in place of its parts (a product family). */
+	/** For a showcase: list it in the catalogue too, next to its parts (a product family). */
 	family?: boolean;
 	/** A video for the case page, in place of the picture (public/video/<video>-<lang>.{mp4,webp}). */
 	video?: string;
@@ -319,7 +319,7 @@ export const work: Work[] = [
 			en: 'One engine and one database behind a family of products, each with its own domain, brand and words: clients book from the business’s link, the business runs everything from the phone. Bookings run inside a Durable Object per business, so two clients never take the same slot. The first two niches are barbershops and tattoo studios.',
 			pt: 'Um só motor e um só banco por trás de uma família de produtos, cada um com domínio, marca e vocabulário próprios: o cliente agenda pelo link do negócio, e o negócio faz tudo pelo celular. Os agendamentos rodam num Durable Object por negócio, então dois clientes nunca pegam o mesmo horário. Os dois primeiros nichos são barbearias e estúdios de tatuagem.',
 		},
-		stack: ['Astro', 'React', 'D1', 'Durable Objects', 'Drizzle', 'Asaas', 'Capacitor'],
+		stack: ['Astro', 'React', 'D1', 'Durable Objects', 'Drizzle', 'AbacatePay', 'Capacitor'],
 		services: ['products', 'platforms'],
 		url: 'https://plus.rubrion.ai',
 		image: 'rubrion-plus',
@@ -341,10 +341,10 @@ export const work: Work[] = [
 			pt: 'Barbearias equilibram agendamentos entre WhatsApp e papel, e os apps de agendamento ficam com uma parte de cada corte.',
 		},
 		built: {
-			en: 'One Worker serves every niche of the Rubrion Plus family: each business gets a booking page at its own link, a WhatsApp attendant that books times, Google Calendar sync, a walk-in queue checked by location, and finances per professional (receipts, tips, commission or chair rent, card fees, reports and CSV). Bookings run inside a Durable Object per business, so two clients never take the same slot. Free to start; Pro through Asaas.',
-			pt: 'Um só Worker atende todos os nichos da família Rubrion Plus: cada negócio ganha uma página de agendamento no próprio link, um atendente no WhatsApp que marca horários, sincronia com o Google Agenda, fila por ordem de chegada conferida pela localização e finanças por profissional (recebimentos, gorjetas, comissão ou aluguel de cadeira, taxas de cartão, relatórios e CSV). Os agendamentos rodam num Durable Object por negócio, então dois clientes nunca pegam o mesmo horário. Grátis para começar; Pro pelo Asaas.',
+			en: 'One Worker serves every niche of the Rubrion Plus family: each business gets a booking page at its own link, a WhatsApp attendant that books times, Google Calendar sync, a walk-in queue checked by location, and finances per professional (receipts, tips, commission or chair rent, card fees, reports and CSV). Bookings run inside a Durable Object per business, so two clients never take the same slot. Free to start; Pro through AbacatePay.',
+			pt: 'Um só Worker atende todos os nichos da família Rubrion Plus: cada negócio ganha uma página de agendamento no próprio link, um atendente no WhatsApp que marca horários, sincronia com o Google Agenda, fila por ordem de chegada conferida pela localização e finanças por profissional (recebimentos, gorjetas, comissão ou aluguel de cadeira, taxas de cartão, relatórios e CSV). Os agendamentos rodam num Durable Object por negócio, então dois clientes nunca pegam o mesmo horário. Grátis para começar; Pro pelo AbacatePay.',
 		},
-		stack: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects', 'Asaas'],
+		stack: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects', 'AbacatePay'],
 		services: ['products', 'platforms'],
 		url: 'https://barbearia.plus',
 		image: 'barbearia-plus',
@@ -367,7 +367,7 @@ export const work: Work[] = [
 			en: 'Same engine as Barbearia Plus, with a tattoo pack: sessions instead of cuts, and Pix deposits (BR Code with the exact amount, no payment provider or fee). Unpaid holds expire and free the time; the studio confirms the deposit on the agenda and it counts as a receipt.',
 			pt: 'O mesmo motor do Barbearia Plus, com o pacote de tatuagem: sessões em vez de cortes e sinal via Pix (BR Code com o valor exato, sem intermediário nem taxa). Reservas não pagas expiram e liberam o horário; o estúdio confirma o sinal na agenda e ele conta como recebimento.',
 		},
-		stack: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects', 'Asaas'],
+		stack: ['Astro', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects', 'AbacatePay'],
 		services: ['products', 'platforms'],
 		url: 'https://tattoo.plus',
 		image: 'tattoo-plus',
@@ -519,29 +519,6 @@ export const work: Work[] = [
 		hero: 10,
 	},
 	{
-		slug: 'mvm-war-room',
-		name: { en: 'MVM War Room', pt: 'MVM War Room' },
-		credit: 'sennatech',
-		type: 'saas',
-		kind: { en: 'TikTok Shop KPI war room', pt: 'Sala de guerra de KPIs do TikTok Shop' },
-		summary: {
-			en: 'Sales, orders and performance from TikTok Shop, synced and shown live for the team.',
-			pt: 'Vendas, pedidos e desempenho do TikTok Shop, sincronizados e exibidos ao vivo para a equipe.',
-		},
-		problem: {
-			en: 'During live sales the team was refreshing a marketplace back office instead of reacting.',
-			pt: 'Durante as vendas ao vivo a equipe ficava atualizando o painel do marketplace em vez de reagir.',
-		},
-		built: {
-			en: 'Sync jobs from the shop API into Supabase, a FastAPI service and a dashboard with team chat alongside.',
-			pt: 'Rotinas de sincronização da API da loja para o Supabase, um serviço FastAPI e um painel com chat da equipe ao lado.',
-		},
-		stack: ['Supabase', 'FastAPI', 'React', 'pnpm'],
-		services: ['platforms', 'data'],
-		url: 'https://mvmwarroom.io',
-		image: 'mvm-war-room',
-	},
-	{
 		slug: 'bioexame',
 		name: { en: 'Bioexame', pt: 'Bioexame' },
 		credit: 'rubrion',
@@ -605,10 +582,9 @@ export const serviceCases: Record<Service, string[]> = {
 };
 
 /** The catalogue and the counts: everything but showcases of other entries. */
-// A family (Rubrion Plus) is listed as one entry; a plain showcase (the agent
-// libraries) is listed through its parts.
-const inFamily = new Set(work.filter((w) => w.family).flatMap((w) => w.parts ?? []));
-export const catalogWork = work.filter((w) => (w.family || !w.parts) && !inFamily.has(w.slug));
+// A family (Rubrion Plus) is listed along with its products; a plain showcase
+// (the agent libraries) is listed only through its parts.
+export const catalogWork = work.filter((w) => w.family || !w.parts);
 /** The home page shows only Rubrion's own work: consulting builds stay in /work. */
 export const ownWork = work.filter((w) => w.credit === 'rubrion');
 /** The home hero and grid: Rubrion's featured work, in hero order. */
