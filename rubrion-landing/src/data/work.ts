@@ -440,8 +440,8 @@ export const work: Work[] = [
 			{
 				title: { en: 'Where it runs', pt: 'Onde roda' },
 				text: {
-					en: 'barbearia.plus and tattoo.plus are served by the same Worker. Each business gets its own address under its product’s domain, and on Pro can use its own domain.',
-					pt: 'barbearia.plus e tattoo.plus são atendidos pelo mesmo Worker. Cada negócio ganha o próprio endereço no domínio do produto e, no Pro, pode usar o seu próprio domínio.',
+					en: 'barbearia.plus and tattoo.plus are served by the same Worker. Each business gets its own address under its product’s domain.',
+					pt: 'barbearia.plus e tattoo.plus são atendidos pelo mesmo Worker. Cada negócio ganha o próprio endereço no domínio do produto.',
 				},
 			},
 		],
