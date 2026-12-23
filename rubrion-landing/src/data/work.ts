@@ -284,8 +284,8 @@ export const work: Work[] = [
 			{
 				title: { en: 'How a send works', pt: 'Como funciona um envio' },
 				text: {
-					en: 'Publishing records a campaign and puts the recipients on a queue in batches of up to 100, sent through Resend’s batch API. Every recipient has a row in a ledger: sending, sent, failed or skipped. The campaign’s numbers are counted from those rows.',
-					pt: 'Publicar registra uma campanha e põe os destinatários em uma fila, em lotes de até 100, enviados pela API de lotes do Resend. Cada destinatário tem uma linha em um registro: enviando, enviado, com falha ou pulado. Os números da campanha são contados a partir dessas linhas.',
+					en: 'Publishing records a campaign and puts the recipients on a queue in batches of 50, sent through Resend’s batch API. Every recipient has a row in a ledger: sending, sent, failed or skipped. The campaign’s numbers are counted from those rows.',
+					pt: 'Publicar registra uma campanha e põe os destinatários em uma fila, em lotes de 50, enviados pela API de lotes do Resend. Cada destinatário tem uma linha em um registro: enviando, enviado, com falha ou pulado. Os números da campanha são contados a partir dessas linhas.',
 				},
 			},
 			{
