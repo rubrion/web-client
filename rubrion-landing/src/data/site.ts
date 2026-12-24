@@ -44,7 +44,7 @@ const en = {
 			agents: ['AI agents', 'Agents that do one job well, on WhatsApp or the web: write the brief, score the CV, answer the farm manager. A person steps in when it matters.'],
 			data: ['Data & optimisation', 'We collect, clean and model your data, then put it to work: datalakes with access per client, live dashboards, planning solvers.'],
 			sites: ['Websites', 'Fast bilingual sites with a CMS your team can edit, structured data for search and a chat that answers before a person has to.'],
-			products: ['White-label products', 'Our own products, under your brand: a newsletter and blog platform and a multi-vendor marketplace.'],
+			products: ['White-label products', 'Our own products, under your brand, such as a newsletter and blog platform.'],
 		} satisfies Record<Service, [string, string]>,
 	},
 	work: {
@@ -84,7 +84,7 @@ const en = {
 		hostTitle: 'Managed hosting, your region',
 		hostText: 'We host, operate and secure it for you in Brazil, Europe-West and US-East. Fixed fee, no lock-in.',
 		customTitle: 'Commission a custom build',
-		customText: 'Fullstack web and mobile on a fixed fee and timeline: a lab’s patient portal, a farm app that works offline, a marketplace. Source delivered, it’s yours.',
+		customText: 'Fullstack web and mobile on a fixed fee and timeline: a lab’s patient portal or a farm app that works offline. Source delivered, it’s yours.',
 		device: {
 			label: 'One build, reflowing from desktop to mobile',
 			nav: ['Overview', 'Projects', 'Reports', 'Settings'],
@@ -183,7 +183,6 @@ const en = {
 		curricleanChips: ['Fit score', 'Tailored CV', 'Pipeline board'],
 		edgeletter: 'A blog and a newsletter on your own address, free to start.',
 		edgeletterChips: ['Your own domain', 'Double opt-in', 'Open source'],
-		marketplaceNote: 'Looking for a marketplace? Rubrion Store is available as a custom build.',
 		seeCase: 'See the case',
 	},
 	faq: {
@@ -298,7 +297,7 @@ const pt: typeof en = {
 			agents: ['Agentes de IA', 'Agentes que fazem uma tarefa bem, no WhatsApp ou na web: escrevem o briefing, avaliam o currículo, respondem ao gestor da fazenda. Uma pessoa entra quando importa.'],
 			data: ['Dados e otimização', 'Coletamos, limpamos e modelamos seus dados e colocamos para trabalhar: datalakes com acesso por cliente, painéis ao vivo, solvers de planejamento.'],
 			sites: ['Sites', 'Sites bilíngues rápidos, com um CMS que sua equipe edita, dados estruturados para a busca e um chat que responde antes de alguém precisar.'],
-			products: ['Produtos white-label', 'Nossos produtos, com a sua marca: plataforma de newsletter e blog e marketplace multivendedor.'],
+			products: ['Produtos white-label', 'Nossos produtos, com a sua marca, como uma plataforma de newsletter e blog.'],
 		},
 	},
 	work: {
@@ -338,7 +337,7 @@ const pt: typeof en = {
 		hostTitle: 'Hospedagem gerenciada, na sua região',
 		hostText: 'Hospedamos, operamos e protegemos no Brasil, Europa-Oeste e EUA-Leste. Preço fixo, sem aprisionamento.',
 		customTitle: 'Encomende um projeto sob medida',
-		customText: 'Web e mobile fullstack com preço e prazo fixos: portal de paciente de laboratório, app de granja que funciona offline, marketplace. Código entregue, é seu.',
+		customText: 'Web e mobile fullstack com preço e prazo fixos: portal de paciente de laboratório ou app de granja que funciona offline. Código entregue, é seu.',
 		device: {
 			label: 'Um projeto, se ajustando do desktop ao celular',
 			nav: ['Visão geral', 'Projetos', 'Relatórios', 'Ajustes'],
@@ -437,7 +436,6 @@ const pt: typeof en = {
 		curricleanChips: ['Nota de aderência', 'Currículo adaptado', 'Quadro de candidaturas'],
 		edgeletter: 'Um blog e uma newsletter no seu próprio endereço, de graça para começar.',
 		edgeletterChips: ['Domínio próprio', 'Confirmação dupla', 'Código aberto'],
-		marketplaceNote: 'Procurando um marketplace? A Rubrion Store está disponível como projeto sob medida.',
 		seeCase: 'Ver o case',
 	},
 	faq: {

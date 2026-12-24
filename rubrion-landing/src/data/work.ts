@@ -311,28 +311,6 @@ export const work: Work[] = [
 		hero: 2,
 	},
 	{
-		slug: 'rubrion-store',
-		name: { en: 'Rubrion Store', pt: 'Rubrion Store' },
-		credit: 'rubrion',
-		type: 'site',
-		kind: { en: 'Multi-vendor marketplace', pt: 'Marketplace multivendedor' },
-		summary: {
-			en: 'A marketplace where independent sellers onboard, list and sell under one brand.',
-			pt: 'Um marketplace onde vendedores independentes se cadastram, anunciam e vendem sob uma só marca.',
-		},
-		problem: {
-			en: 'Running a marketplace means vendors, payouts, catalogue and search, not just a shop.',
-			pt: 'Operar um marketplace envolve vendedores, repasses, catálogo e busca, não só uma loja.',
-		},
-		built: {
-			en: 'A Mercur (Medusa) marketplace in a Turborepo: storefront, seller panel and API, containerised, with brand identity set per deployment.',
-			pt: 'Um marketplace Mercur (Medusa) em Turborepo: vitrine, painel do vendedor e API, em contêineres, com identidade de marca definida por implantação.',
-		},
-		stack: ['Medusa', 'Mercur', 'Next.js', 'Docker'],
-		services: ['products'],
-		image: 'rubrion-store',
-	},
-	{
 		slug: 'mondesa',
 		name: { en: 'MonDesa', pt: 'MonDesa' },
 		credit: 'rubrion',
@@ -750,7 +728,7 @@ export const serviceCases: Record<Service, string[]> = {
 	agents: ['rubry', 'brad', 'beholder'],
 	data: ['equanime', 'gestus'],
 	sites: ['advogue', 'vet-clinic-template', 'mondesa'],
-	products: ['edgeletter', 'barbearia-plus', 'rubrion-store'],
+	products: ['edgeletter', 'barbearia-plus', 'tattoo-plus'],
 };
 
 /** The catalogue and the counts: everything but showcases of other entries. */
