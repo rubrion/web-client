@@ -148,7 +148,7 @@ export const work: Work[] = [
 		services: ['sites'],
 		url: 'https://law.rubrion.ai',
 		image: 'law-demo',
-		hero: 4,
+		hero: 6,
 	},
 	{
 		slug: 'vet-clinic-template',
@@ -173,7 +173,7 @@ export const work: Work[] = [
 		url: 'https://animally.pet',
 		demo: 'https://vet.rubrion.ai',
 		image: 'animally',
-		hero: 5,
+		hero: 7,
 	},
 	{
 		slug: 'brad',
@@ -311,6 +311,60 @@ export const work: Work[] = [
 		hero: 2,
 	},
 	{
+		slug: 'rubrion-harvest',
+		name: { en: 'Rubrion Harvest', pt: 'Rubrion Harvest' },
+		credit: 'rubrion',
+		type: 'saas',
+		kind: { en: 'Data API: tenders, jobs, news and leads', pt: 'API de dados: licitações, vagas, notícias e leads' },
+		summary: {
+			en: 'Public tenders, job openings, news and company leads, collected every day and put in one format. Choose the data you want and get it through an API, by email or in your AI tool.',
+			pt: 'Licitações, vagas, notícias e leads de empresas, coletados todo dia e em um só formato. Escolha os dados que quer e receba por API, por e-mail ou na sua ferramenta de IA.',
+		},
+		problem: {
+			en: 'Public data is spread over dozens of portals, each with its own format. Every team that needs it writes its own scrapers, then finds out days later that one of them stopped.',
+			pt: 'Os dados públicos estão espalhados por dezenas de portais, cada um com seu formato. Cada equipe que precisa deles escreve os próprios coletores e só descobre dias depois que um parou.',
+		},
+		built: {
+			en: 'Two parts on Cloudflare Workers. A collection platform reads each source on its own schedule, with queues, retries, D1 for what is current and R2 for the archive. On top of it, the product: a site in English and Portuguese, a REST API with an OpenAPI description, an MCP server for AI agents, daily email alerts, teams and API keys, and monthly plans per data set, in reais through AbacatePay and in dollars through Stripe. The leads are companies with a public help center, scored from 0 to 100 on how ready each one is for an AI agent, with the reasons.',
+			pt: 'Duas partes no Cloudflare Workers. Uma plataforma de coleta lê cada fonte no seu próprio horário, com filas, novas tentativas, D1 para o que está em dia e R2 para o arquivo. Em cima dela, o produto: um site em português e inglês, uma API REST com descrição OpenAPI, um servidor MCP para agentes de IA, alertas diários por e-mail, equipes e chaves de API, e planos mensais por conjunto de dados, em reais pelo AbacatePay e em dólares pelo Stripe. Os leads são empresas com central de ajuda pública, com nota de 0 a 100 de quanto cada uma está pronta para um agente de IA, e os motivos.',
+		},
+		details: [
+			{
+				title: { en: 'How collecting works', pt: 'Como funciona a coleta' },
+				text: {
+					en: 'Only public sources, read as each site’s robots.txt allows and with requests spaced out per site. Every item is checked against its format before it is stored, and a daily report shows what each source brought, what failed and what it cost.',
+					pt: 'Só fontes públicas, lidas como o robots.txt de cada site permite e com os pedidos espaçados por site. Cada item é conferido contra o formato antes de ser guardado, e um relatório diário mostra o que cada fonte trouxe, o que falhou e quanto custou.',
+				},
+			},
+			{
+				title: { en: 'An item counts once', pt: 'Um item conta uma vez' },
+				text: {
+					en: 'A plan is a number of new items a month. One you already got never counts again, in the API, the app or an AI agent, and seeing how many items match a search takes nothing from the plan.',
+					pt: 'Um plano é um número de itens novos por mês. Um item que você já recebeu não conta de novo, seja na API, no app ou em um agente de IA, e ver quantos itens uma busca encontra não gasta nada do plano.',
+				},
+			},
+			{
+				title: { en: 'In the AI you already use', pt: 'Na IA que você já usa' },
+				text: {
+					en: 'Add one address to Claude, ChatGPT, Cursor or another MCP client and sign in, with no key to paste. The agent searches the data and reads the whole documentation, so it can also write the integration. It can only read.',
+					pt: 'Adicione um endereço ao Claude, ao ChatGPT, ao Cursor ou a outro cliente MCP e entre na conta, sem chave para colar. O agente busca os dados e lê a documentação inteira, então também pode escrever a integração. Ele só pode ler.',
+				},
+			},
+			{
+				title: { en: 'How much is there', pt: 'Quanto tem lá' },
+				text: {
+					en: 'In December 2026: over 24,000 open tenders from all of Brazil, 95,000 job openings, 11,000 headlines and 186,000 companies with a help center.',
+					pt: 'Em dezembro de 2026: mais de 24 mil licitações abertas de todo o Brasil, 95 mil vagas, 11 mil manchetes e 186 mil empresas com central de ajuda.',
+				},
+			},
+		],
+		stack: ['Cloudflare Workers', 'D1', 'R2', 'Queues', 'Durable Objects', 'React', 'MCP', 'Stripe', 'AbacatePay'],
+		services: ['data', 'products'],
+		url: 'https://harvest.rubrion.ai',
+		image: 'rubrion-harvest',
+		hero: 4,
+	},
+	{
 		slug: 'mondesa',
 		name: { en: 'MonDesa', pt: 'MonDesa' },
 		credit: 'rubrion',
@@ -332,7 +386,6 @@ export const work: Work[] = [
 		services: ['sites'],
 		url: 'https://mondesa.com.br',
 		image: 'mondesa',
-		hero: 8,
 		repo: 'https://github.com/MonDesa/mondesa-web-client',
 	},
 	{
@@ -380,7 +433,7 @@ export const work: Work[] = [
 		services: ['platforms', 'agents', 'data'],
 		url: 'https://gestus.app.br',
 		image: 'gestus',
-		hero: 9,
+		hero: 5,
 	},
 	{
 		slug: 'rubrion-plus',
@@ -475,6 +528,7 @@ export const work: Work[] = [
 		services: ['products', 'platforms'],
 		url: 'https://barbearia.plus',
 		image: 'barbearia-plus',
+		hero: 8,
 	},
 	{
 		slug: 'tattoo-plus',
@@ -521,6 +575,7 @@ export const work: Work[] = [
 		services: ['products', 'platforms'],
 		url: 'https://tattoo.plus',
 		image: 'tattoo-plus',
+		hero: 9,
 	},
 	{
 		slug: 'equanime',
@@ -726,7 +781,7 @@ export const kinds: Record<Kind, L> = {
 export const serviceCases: Record<Service, string[]> = {
 	platforms: ['gestus', 'curriclean', 'bioexame'],
 	agents: ['rubry', 'brad', 'beholder'],
-	data: ['equanime', 'gestus'],
+	data: ['rubrion-harvest', 'equanime', 'gestus'],
 	sites: ['advogue', 'vet-clinic-template', 'mondesa'],
 	products: ['edgeletter', 'barbearia-plus', 'tattoo-plus'],
 };
