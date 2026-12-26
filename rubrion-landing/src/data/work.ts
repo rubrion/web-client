@@ -163,10 +163,10 @@ export const work: Work[] = [
 			pt: 'Clínicas precisam de um site acolhedor e confiável que agende consultas e responda “quanto custa?”, sem pagar por um projeto do zero. A Animally, uma prática nova ainda sem clínica, também precisava de um posicionamento honesto e de dispensar uma assistente em tempo integral.',
 		},
 		built: {
-			en: 'The template: static Astro pages on a Cloudflare Worker in English and Portuguese, a booking wizard with confirmation emails, a scripted chat with WhatsApp handoff, hand-drawn pets animated with GSAP, and every text, colour and photo swappable per clinic (demo at vet.rubrion.ai, as a fictional clinic). For Animally: its brand and copy, a booking wizard that checks the service area, and emails to the team and the client through Resend and Email Routing.',
-			pt: 'O template: páginas estáticas em Astro num Worker da Cloudflare, em português e inglês, agendamento em etapas com e-mails de confirmação, chat roteirizado com passagem para o WhatsApp, pets desenhados à mão animados com GSAP, e todos os textos, cores e fotos trocáveis por clínica (demo em vet.rubrion.ai, como uma clínica fictícia). Para a Animally: marca e textos próprios, agendamento que confere a área atendida, e e-mails para a equipe e para o cliente pelo Resend e Email Routing.',
+			en: 'The template: static Astro pages on a Cloudflare Worker in English and Portuguese, a booking wizard with confirmation emails, a scripted chat with WhatsApp handoff, hand-drawn pets animated with GSAP, and every text, colour and photo swappable per clinic (demo at vet.rubrion.ai, as a fictional clinic). For Animally: its brand and copy, a booking wizard that checks the service area, and emails to the team and the client through Cloudflare Email Service.',
+			pt: 'O template: páginas estáticas em Astro num Worker da Cloudflare, em português e inglês, agendamento em etapas com e-mails de confirmação, chat roteirizado com passagem para o WhatsApp, pets desenhados à mão animados com GSAP, e todos os textos, cores e fotos trocáveis por clínica (demo em vet.rubrion.ai, como uma clínica fictícia). Para a Animally: marca e textos próprios, agendamento que confere a área atendida, e e-mails para a equipe e para o cliente pelo Cloudflare Email Service.',
 		},
-		stack: ['Astro', 'Cloudflare Workers', 'Resend', 'Email Routing', 'GSAP'],
+		stack: ['Astro', 'Cloudflare Workers', 'Cloudflare Email Service', 'GSAP'],
 		services: ['sites'],
 		url: 'https://animally.pet',
 		demo: 'https://vet.rubrion.ai',

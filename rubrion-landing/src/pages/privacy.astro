@@ -2,7 +2,7 @@
 // Privacy policy for rubrion.ai / rubrion.com.br, written for both Brazil's
 // LGPD and the EU/UK GDPR. Facts here must match the code: the contact form
 // (Contact.astro → support-email-worker: forwarded to our Gmail inboxes, an
-// automatic reply sent by Resend), the newsletter (worker/index.ts →
+// automatic reply, both sent by Cloudflare), the newsletter (worker/index.ts →
 // EdgeLetter, double opt-in, sent by Resend), booking a call (worker/booking.ts →
 // an event on our Google Calendar), Turnstile on the forms, the
 // theme and cookie choice in localStorage, and Google Analytics only after
@@ -17,7 +17,7 @@ const ADDRESS = 'Avenida Paulista, 777, 15º andar, conj. 15, sala 2279, Bela Vi
 
 const t = l({
 	en: {
-		kicker: 'Updated November 12, 2026',
+		kicker: 'Updated December 26, 2026',
 		title: 'Privacy policy',
 		lead: 'What this site collects when you write to us, book a call or subscribe, why, for how long, and your rights under Brazil’s LGPD and the EU’s and UK’s GDPR.',
 		sections: [
@@ -31,7 +31,7 @@ const t = l({
 				'In your browser we also store your theme choice (light or dark) and your cookie choice. We use no advertising cookies.',
 			]],
 			['Who else processes it', [
-				'Cloudflare hosts this site, runs the human check and forwards the contact form by email; Google holds our inbox (Gmail) and calendar (Google Calendar and Meet) and, if you accept, runs Google Analytics; Resend sends the automatic reply and the newsletter. They act on our instructions. Our newsletter list is kept in EdgeLetter, our own system on Cloudflare.',
+				'Cloudflare hosts this site, runs the human check, forwards the contact form by email and sends the automatic reply; Google holds our inbox (Gmail) and calendar (Google Calendar and Meet) and, if you accept, runs Google Analytics; Resend sends the newsletter. They act on our instructions. Our newsletter list is kept in EdgeLetter, our own system on Cloudflare.',
 				'We do not sell your data or share it for advertising.',
 			]],
 			['Where your data goes', ['Rubrion is in Brazil, and these providers work in several countries, including the United States. We use providers that offer the European Commission’s standard contractual clauses or an equivalent safeguard for transfers out of the EU.']],
@@ -44,7 +44,7 @@ const t = l({
 		],
 	},
 	pt: {
-		kicker: 'Atualizada em 12 de novembro de 2026',
+		kicker: 'Atualizada em 26 de dezembro de 2026',
 		title: 'Política de privacidade',
 		lead: 'O que este site coleta quando você escreve para nós, agenda uma conversa ou assina a newsletter, por quê, por quanto tempo, e seus direitos pela LGPD e pelo GDPR da União Europeia e do Reino Unido.',
 		sections: [
@@ -58,7 +58,7 @@ const t = l({
 				'No seu navegador guardamos também a escolha de tema (claro ou escuro) e a sua escolha sobre cookies. Não usamos cookies de publicidade.',
 			]],
 			['Quem mais trata seus dados', [
-				'A Cloudflare hospeda este site, faz a verificação humana e encaminha o formulário de contato por e-mail; o Google guarda nossa caixa de entrada (Gmail) e agenda (Google Agenda e Meet) e, se você aceitar, opera o Google Analytics; a Resend envia a resposta automática e a newsletter. Elas agem segundo nossas instruções. Nossa lista da newsletter fica no EdgeLetter, nosso próprio sistema na Cloudflare.',
+				'A Cloudflare hospeda este site, faz a verificação humana, encaminha o formulário de contato por e-mail e envia a resposta automática; o Google guarda nossa caixa de entrada (Gmail) e agenda (Google Agenda e Meet) e, se você aceitar, opera o Google Analytics; a Resend envia a newsletter. Elas agem segundo nossas instruções. Nossa lista da newsletter fica no EdgeLetter, nosso próprio sistema na Cloudflare.',
 				'Não vendemos seus dados nem os compartilhamos para publicidade.',
 			]],
 			['Para onde seus dados vão', ['A Rubrion fica no Brasil, e esses prestadores atuam em vários países, incluindo os Estados Unidos. Usamos prestadores que oferecem as cláusulas contratuais padrão da Comissão Europeia ou garantia equivalente para transferências para fora da UE.']],
