@@ -71,7 +71,6 @@ const en = {
 		tryDemo: 'Try the demo',
 		npm: 'View on npm',
 		parts: 'The libraries',
-		family: 'The products',
 		how: 'How it works',
 	},
 	build: {
@@ -324,7 +323,6 @@ const pt: typeof en = {
 		tryDemo: 'Ver a demo',
 		npm: 'Ver no npm',
 		parts: 'As bibliotecas',
-		family: 'Os produtos',
 		how: 'Como funciona',
 	},
 	build: {

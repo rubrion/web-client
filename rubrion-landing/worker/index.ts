@@ -66,7 +66,7 @@ export default {
 		// /products merged into /work.
 		if (pathname === '/products' || pathname === '/products.html') return Response.redirect(new URL('/work', req.url).href, 301);
 		// Retired cases: MT2 Allocation (once Dynamication), the MT2 Data builds, the LMS and MVM War Room.
-		if (/^\/work\/(dynamication|mt2-allocation|mt2-data-site|colmeia|dexplan|lms|geo-brand-monitor|mvm-war-room)(\.html)?$/.test(pathname)) return Response.redirect(new URL('/work', req.url).href, 301);
+		if (/^\/work\/(dynamication|mt2-allocation|mt2-data-site|colmeia|dexplan|lms|geo-brand-monitor|mvm-war-room|rubrion-plus)(\.html)?$/.test(pathname)) return Response.redirect(new URL('/work', req.url).href, 301);
 		// Off the site for now, so a temporary redirect: the marketplace case.
 		if (/^\/work\/rubrion-store(\.html)?$/.test(pathname)) return Response.redirect(new URL('/work', req.url).href, 302);
 		// Cerne was renamed Gestus.

@@ -39,8 +39,6 @@ export interface Work {
 	heroImage?: string;
 	/** A showcase of other entries (their slugs): its page links to them, and it stays out of the catalogue and counts. */
 	parts?: string[];
-	/** For a showcase: list it in the catalogue too, next to its parts (a product family). */
-	family?: boolean;
 	/** A video for the case page, in place of the picture (public/video/<video>-<lang>.{mp4,webp}). */
 	video?: string;
 	/** How it works, in detail: short sections on the case page, under what we built. */
@@ -436,54 +434,6 @@ export const work: Work[] = [
 		hero: 5,
 	},
 	{
-		slug: 'rubrion-plus',
-		name: { en: 'Rubrion Plus', pt: 'Rubrion Plus' },
-		credit: 'rubrion',
-		type: 'saas',
-		kind: { en: 'Booking for small businesses', pt: 'Agendamento para pequenos negócios' },
-		summary: {
-			en: 'Booking, a home page and a WhatsApp assistant for small businesses: one product for each kind of business, with no commission per appointment.',
-			pt: 'Agendamento, página própria e assistente no WhatsApp para pequenos negócios: um produto para cada tipo de negócio, sem comissão por atendimento.',
-		},
-		problem: {
-			en: 'Barbershops, studios and salons run on WhatsApp and paper, and booking apps take a cut of every appointment.',
-			pt: 'Barbearias, estúdios e salões funcionam no WhatsApp e no papel, e os apps de agendamento ficam com uma parte de cada atendimento.',
-		},
-		built: {
-			en: 'One engine and one database behind a family of products, each with its own domain, brand and words: clients book from the business’s link, the business runs everything from the phone. Bookings run inside a Durable Object per business, so two clients never take the same slot. The first two niches are barbershops and tattoo studios.',
-			pt: 'Um só motor e um só banco por trás de uma família de produtos, cada um com domínio, marca e vocabulário próprios: o cliente agenda pelo link do negócio, e o negócio faz tudo pelo celular. Os agendamentos rodam num Durable Object por negócio, então dois clientes nunca pegam o mesmo horário. Os dois primeiros nichos são barbearias e estúdios de tatuagem.',
-		},
-		details: [
-			{
-				title: { en: 'One engine, a pack per trade', pt: 'Um motor, um pacote por ramo' },
-				text: {
-					en: 'Everything that differs between trades sits in one pack: domain, brand, vocabulary, starter services and hours, page theme and which features are on. A barbershop opens with a 30-minute cut and a 60-minute cut and beard; a tattoo studio opens with a free consultation, a small tattoo and a 3-hour session.',
-					pt: 'Tudo o que muda de um ramo para outro fica em um pacote: domínio, marca, vocabulário, serviços e horários iniciais, tema da página e quais recursos estão ligados. A barbearia começa com corte de 30 minutos e corte e barba de 60; o estúdio de tatuagem começa com avaliação grátis, tattoo pequena e sessão de 3 horas.',
-				},
-			},
-			{
-				title: { en: 'Why two clients never get the same slot', pt: 'Por que dois clientes nunca pegam o mesmo horário' },
-				text: {
-					en: 'Each business has its own Durable Object on Cloudflare, with its own SQLite database. Checking for an overlap and writing the booking happen in one synchronous step inside it, so the second request sees the first one’s booking.',
-					pt: 'Cada negócio tem o próprio Durable Object na Cloudflare, com o próprio banco SQLite. Conferir se há conflito e gravar o agendamento acontecem em um único passo síncrono dentro dele, então o segundo pedido já enxerga o agendamento do primeiro.',
-				},
-			},
-			{
-				title: { en: 'Where it runs', pt: 'Onde roda' },
-				text: {
-					en: 'barbearia.plus and tattoo.plus are served by the same Worker. Each business gets its own address under its product’s domain.',
-					pt: 'barbearia.plus e tattoo.plus são atendidos pelo mesmo Worker. Cada negócio ganha o próprio endereço no domínio do produto.',
-				},
-			},
-		],
-		stack: ['Astro', 'React', 'D1', 'Durable Objects', 'Drizzle', 'AbacatePay', 'Capacitor'],
-		services: ['products', 'platforms'],
-		url: 'https://plus.rubrion.ai',
-		image: 'rubrion-plus',
-		parts: ['barbearia-plus', 'tattoo-plus'],
-		family: true,
-	},
-	{
 		slug: 'barbearia-plus',
 		name: { en: 'Barbearia Plus', pt: 'Barbearia Plus' },
 		credit: 'rubrion',
@@ -787,9 +737,8 @@ export const serviceCases: Record<Service, string[]> = {
 };
 
 /** The catalogue and the counts: everything but showcases of other entries. */
-// A family (Rubrion Plus) is listed along with its products; a plain showcase
-// (the agent libraries) is listed only through its parts.
-export const catalogWork = work.filter((w) => w.family || !w.parts);
+// A showcase (the agent libraries) is listed only through its parts.
+export const catalogWork = work.filter((w) => !w.parts);
 /** The home page shows only Rubrion's own work: consulting builds stay in /work. */
 export const ownWork = work.filter((w) => w.credit === 'rubrion');
 /** The home hero and grid: Rubrion's featured work, in hero order. */
