@@ -24,6 +24,13 @@ const PRODUCTS: { name: string; site: string; desc: L; terms: L; refund?: L }[] 
 		terms: { en: 'https://rubry.ai/terms', pt: 'https://rubry.ai/pt/terms' },
 		refund: { en: 'https://rubry.ai/refund', pt: 'https://rubry.ai/pt/refund' },
 	},
+	{
+		name: 'Brad',
+		site: 'https://brad.app.br',
+		desc: { en: 'our AI marketing team', pt: 'nosso time de marketing com IA' },
+		terms: { en: 'https://brad.app.br/en/terms', pt: 'https://brad.app.br/pt/terms' },
+		refund: { en: 'https://brad.app.br/en/terms#refunds', pt: 'https://brad.app.br/pt/terms#refunds' },
+	},
 ];
 const products = (lang: 'en' | 'pt') =>
 	PRODUCTS.map((p) =>
@@ -34,7 +41,7 @@ const products = (lang: 'en' | 'pt') =>
 
 const t = l({
 	en: {
-		kicker: 'Updated November 4, 2026',
+		kicker: 'Updated January 1, 2027',
 		title: 'Terms of service',
 		lead: 'The rules for using this site and for working with Rubrion: what applies to our services and products, payments, intellectual property, AI output, liability and the law that governs it all.',
 		sections: [
@@ -70,7 +77,7 @@ const t = l({
 		],
 	},
 	pt: {
-		kicker: 'Atualizados em 4 de novembro de 2026',
+		kicker: 'Atualizados em 1º de janeiro de 2027',
 		title: 'Termos de uso',
 		lead: 'As regras para usar este site e para trabalhar com a Rubrion: o que vale para nossos serviços e produtos, pagamentos, propriedade intelectual, resultados de IA, responsabilidade e a lei que rege tudo isso.',
 		sections: [
